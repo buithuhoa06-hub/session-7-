@@ -1,0 +1,132 @@
+create database session07_db;
+
+use session07_db;
+
+CREATE TABLE nhan_vien (
+    id INT PRIMARY KEY,
+    ho_ten VARCHAR(150),
+    phong_ban VARCHAR(100),
+    luong INT,
+    nam_sinh INT
+);
+
+INSERT INTO nhan_vien (id, ho_ten, phong_ban, luong, nam_sinh) 
+VALUES
+(1, 'Nguyễn Văn An', 'Kỹ thuật', 25000000, 1990),
+(2, 'Trần Thị Bình', 'Kinh doanh', 18000000, 1992),
+(3, 'Lê Văn Cường', 'Kỹ thuật', 30000000, 1988),
+(4, 'Phạm Thị Dung', 'Nhân sự', 16000000, 1995),
+(5, 'Hoàng Văn Giang', 'Kỹ thuật', 22000000, 1991),
+(6, 'Vũ Thị Hà', 'Kinh doanh', 19000000, 1996),
+(7, 'Nguyễn Minh Hùng', 'Kỹ thuật', 35000000, 1989),
+(8, 'Đặng Thu Lan', 'Marketing', 21000000, 1994),
+(9, 'Bùi Văn Kiên', 'Nhân sự', 17000000, 1997),
+(10, 'Ngô Bảo Ngọc', 'Kinh doanh', 20000000, 1993);
+
+SELECT *
+FROM nhan_vien
+WHERE luong BETWEEN 15000000 AND 20000000;
+
+SELECT *
+FROM nhan_vien
+WHERE phong_ban IN ('Kinh doanh', 'Nhân sự');
+
+SELECT COUNT(id) AS tong_nhan_vien
+FROM nhan_vien;
+
+SELECT 
+    MAX(luong) AS luong_cao_nhat,
+    MIN(luong) AS luong_thap_nhat
+FROM nhan_vien;
+
+SELECT AVG(luong) AS luong_trung_binh
+FROM nhan_vien;
+
+SELECT phong_ban, COUNT(phong_ban) AS so_luong
+FROM nhan_vien
+GROUP BY phong_ban;
+
+SELECT phong_ban, AVG(luong) AS luong_tb
+FROM nhan_vien
+GROUP BY phong_ban;
+
+SELECT phong_ban, COUNT(phong_ban) AS so_luong
+FROM nhan_vien
+GROUP BY phong_ban
+HAVING COUNT(phong_ban) > 3;
+
+SELECT *
+FROM nhan_vien
+ORDER BY luong DESC
+LIMIT 3;
+
+CREATE TABLE san_pham (
+    id INT PRIMARY KEY,
+    ten_san_pham VARCHAR(255),
+    danh_muc VARCHAR(100),
+    gia_ban INT,
+    so_luong_ton INT
+);
+
+INSERT INTO san_pham (id, ten_san_pham, danh_muc, gia_ban, so_luong_ton) 
+VALUES
+(1, 'Laptop Dell XPS 13', 'Laptop', 28000000, 15),
+(2, 'iPhone 14 Pro Max', 'Điện thoại', 32000000, 30),
+(3, 'Bàn phím cơ Logitech', 'Phụ kiện', 2500000, 50),
+(4, 'Laptop MacBook Air M2', 'Laptop', 29500000, 20),
+(5, 'Samsung Galaxy S23 Ultra', 'Điện thoại', 26000000, 25),
+(6, 'Chuột không dây Fuhlen', 'Phụ kiện', 450000, 100),
+(7, 'Tai nghe Sony WH-1000XM5', 'Phụ kiện', 8500000, 40),
+(8, 'Laptop HP Envy 15', 'Laptop', 24000000, 18);
+
+SELECT *
+FROM san_pham
+WHERE gia_ban BETWEEN 20000000 AND 30000000;
+
+SELECT *
+FROM san_pham
+WHERE ten_san_pham LIKE '%Laptop%';
+
+SELECT COUNT(so_luong_ton) AS so_luong_phu_kien
+FROM san_pham
+WHERE danh_muc = 'Phụ kiện';
+
+SELECT *
+FROM san_pham
+ORDER BY gia_ban DESC
+LIMIT 3;
+
+CREATE TABLE sach (
+    id INT PRIMARY KEY,
+    tieu_de VARCHAR(255),
+    tac_gia VARCHAR(255),
+    the_loai VARCHAR(100),
+    nam_xuat_ban INT,
+    trang_thai VARCHAR(50)
+);
+
+INSERT INTO sach (id, tieu_de, tac_gia, the_loai, nam_xuat_ban, trang_thai) VALUES
+(1, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 'Văn học', 1941, 'Có sẵn'),
+(2, 'Cho tôi xin một vé đi tuổi thơ', 'Nguyễn Nhật Ánh', 'Văn học', 2008, 'Đã mượn'),
+(3, 'Số đỏ', 'Vũ Trọng Phụng', 'Tiểu thuyết', 1936, 'Có sẵn'),
+(4, 'Nhà giả kim', 'Paulo Coelho', 'Tiểu thuyết', 1988, 'Có sẵn'),
+(5, 'Mắt biếc', 'Nguyễn Nhật Ánh', 'Văn học', 1990, 'Đã mượn'),
+(6, 'Trên đường băng', 'Tony Buổi Sáng', 'Kỹ năng sống', 2015, 'Có sẵn'),
+(7, 'Đắc nhân tâm', 'Dale Carnegie', 'Kỹ năng sống', 1936, 'Có sẵn');
+
+SELECT *
+FROM sach
+WHERE tac_gia = 'Nguyễn Nhật Ánh';
+
+SELECT *
+FROM sach
+WHERE the_loai IN ('Văn học', 'Tiểu thuyết');
+
+SELECT COUNT(*) AS so_luong_da_muon
+FROM sach
+WHERE trang_thai = 'Đã mượn';
+
+SELECT *
+FROM sach
+ORDER BY nam_xuat_ban ASC
+LIMIT 2;
